@@ -1,5 +1,12 @@
 # ShaguInventory
 
+## Changes in this fork
+
+- Rescans your bags once, 0.5 seconds after the last bag change, instead of 3 to 5 times per loot.
+- Only redraws the tooltip when it adds item counts.
+- Fixes leaked global variables in the bag scan.
+
+
 Started as a fork of an abandoned project called "InventoryCounter". It shows the quantity of items in your inventory over all charactes on the same account. The XML File was removed and completely replaced by Lua Code. But basically there are only optical changes done like dual pane tooltip infos. Sadly the original code can't be accessed anymore as the forum where it has been hosted changed to another software.
 
 This addon shows the count of items you have on all chars (accountwide) as a tooltip info.

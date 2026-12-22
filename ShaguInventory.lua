@@ -54,11 +54,17 @@ InventoryCounterFrame:SetScript("OnEvent", function (self)
       end
     end
     if event == "BAG_UPDATE" then
-      position = "bag"
+      -- PERF PATCH: BAG_UPDATE fires once per bag (often 3-5x per loot).
+      -- Coalesce them and rescan once, 0.5s after the last one.
+      InventoryCounterFrame.pending = GetTime() + 0.5
+      return
+    end
+    if event == "BAG_UPDATE_DEFERRED_SCAN" then
+      local position = "bag"
       InventoryCounterDB[currentCharacter][position] = nil
       InventoryCounterDB[currentCharacter][position] = {}
       for bag = 0, 4 do
-        bagSize = GetContainerNumSlots(bag)
+        local bagSize = GetContainerNumSlots(bag)
         if (bagSize>0) then
           for slot=1,bagSize do
             local _, itemCount = GetContainerItemInfo(bag, slot)
@@ -81,6 +87,16 @@ InventoryCounterFrame:SetScript("OnEvent", function (self)
     end
     if event == "PLAYERBANKSLOTS_CHANGED" then
       InventoryCounter_UpdateBagsAndBank()
+    end
+  end)
+InventoryCounterFrame:SetScript("OnUpdate", function()
+    if this.pending and GetTime() >= this.pending and currentCharacter then
+      this.pending = nil
+      local handler = this:GetScript("OnEvent")
+      local old = event
+      event = "BAG_UPDATE_DEFERRED_SCAN"
+      handler()
+      event = old
     end
   end)
 InventoryCounterFrameToolTip = CreateFrame( "Frame" , "InventoryCounterFrameToolTip", GameTooltip )
@@ -107,8 +123,8 @@ InventoryCounterFrameToolTip:SetScript("OnShow", function (self)
         end
         if (totalCount>0) then
           GameTooltip:AddDoubleLine("Total:", totalCount, 0, 0.8, 1, 0, 0.8, 1)
+          GameTooltip:Show()  -- PERF PATCH: only re-layout when lines were added
         end
       end
     end
-    GameTooltip:Show()
   end)
