@@ -1,28 +1,24 @@
 # ShaguInventory
 
+ShaguInventory shows in the item tooltip how many you own, across all characters on your account. Built for the 1.12.1 and 2.4.3 clients.
+
+![ShaguInventory tooltip](https://raw.githubusercontent.com/shagu/ShaguAddons/master/_img/ShaguInventory/tooltip.jpg)
+
 ## Changes in this fork
 
-- Rescans your bags once, 0.5 seconds after the last bag change, instead of 3 to 5 times per loot.
+- Rescans your bags once, 0.5 seconds after the last bag change. It used to rescan 3 to 5 times per loot.
 - Only redraws the tooltip when it adds item counts.
 - Fixes leaked global variables in the bag scan.
 
+## What it does
 
-Started as a fork of an abandoned project called "InventoryCounter". It shows the quantity of items in your inventory over all charactes on the same account. The XML File was removed and completely replaced by Lua Code. But basically there are only optical changes done like dual pane tooltip infos. Sadly the original code can't be accessed anymore as the forum where it has been hosted changed to another software.
+- Counts the items in your bags and bank.
+- Lists the count per character, with bags and bank apart, plus a total.
 
-This addon shows the count of items you have on all chars (accountwide) as a tooltip info.
+## Good to know
 
-![preview](https://raw.githubusercontent.com/shagu/ShaguAddons/master/_img/ShaguInventory/tooltip.jpg)
+- Log in once on each character and open the bank. The addon counts what it has seen.
 
-## Installation (Vanilla, 1.12.1)
-1. Download **[Latest Version](https://github.com/shagu/ShaguInventory/archive/master.zip)**
-2. Unpack the Zip file
-3. Rename the folder "ShaguInventory-master" to "ShaguInventory"
-4. Copy "ShaguInventory" into Wow-Directory\Interface\AddOns
-5. Restart Wow
+## Credits
 
-## Installation (The Burning Crusade, 2.4.3)
-1. Download **[Latest Version](https://github.com/shagu/ShaguInventory/archive/master.zip)**
-2. Unpack the Zip file
-3. Rename the folder "ShaguInventory-master" to "ShaguInventory-tbc"
-4. Copy "ShaguInventory-tbc" into Wow-Directory\Interface\AddOns
-5. Restart Wow
+- Original addon by [Shagu](https://github.com/shagu/ShaguInventory), based on InventoryCounter
